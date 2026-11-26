@@ -1,766 +1,1156 @@
-I Tesori dell'Etna
-:root {
---bg-warm: #f6f1e7;
---surface-card: #fffdf9;
---basalt: #242220;
---ink-main: #1c1b19;
---ink-soft: #544f47;
---line-warm: #ded4c3;
-}
-* {
-box-sizing: border-box;
-}
-body {
-font-family: 'Nunito', sans-serif;
-background-color: var(--bg-warm);
-background-image:
-radial-gradient(circle at 12% 8%, rgba(217, 145, 58, 0.14) 0%, transparent 40%),
-radial-gradient(circle at 88% 12%, rgba(68, 122, 82, 0.13) 0%, transparent 42%);
-color: var(--ink-main);
-min-height: 100vh;
-margin: 0;
-user-select: none;
--webkit-tap-highlight-color: transparent;
-}
-.memory-card {
-perspective: 1100px;
-cursor: pointer;
-min-height: 175px;
-}
-@media (min-width: 640px) {
-.memory-card {
-min-height: 195px;
-}
-}
-@media (min-width: 1024px) {
-.memory-card {
-min-height: 210px;
-}
-}
-.memory-card-inner {
-position: relative;
-width: 100%;
-height: 100%;
-min-height: inherit;
-transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-transform-style: preserve-3d;
-}
-.memory-card.is-flipped .memory-card-inner,
-.memory-card.is-matched .memory-card-inner {
-transform: rotateY(180deg);
-}
-.memory-face {
-position: absolute;
-inset: 0;
-backface-visibility: hidden;
--webkit-backface-visibility: hidden;
-border-radius: 1.15rem;
-overflow: hidden;
-}
-.memory-front {
-transform: rotateY(180deg);
-}
-@keyframes popMatch {
-0% { transform: rotateY(180deg) scale(1); }
-45% { transform: rotateY(180deg) scale(1.04); }
-100% { transform: rotateY(180deg) scale(1); }
-}
-.memory-card.is-matched .memory-card-inner {
-animation: popMatch 0.38s ease-out forwards;
-}
-@keyframes gentleShake {
-0%, 100% { transform: rotateY(180deg) translateX(0); }
-25% { transform: rotateY(180deg) translateX(-6px); }
-75% { transform: rotateY(180deg) translateX(6px); }
-}
-.memory-card.is-mismatch .memory-card-inner {
-animation: gentleShake 0.32s ease-in-out;
-}
-
-
-
-
-
-
-
-Chiudi
-
-
-La terra fertile dell'Etna · Classe 4ª Scuola Primaria
-
-
-I Tesori dell'Etna
-
-
-
-
-Cambia / Carica Foto
-
-
-10 coppie · 20 carte
-
-
-Trova le coppie uguali dei prodotti dell'Etna! Ogni volta che indovini una coppia, scopriamo dov'è coltivata o nasce e com'è fatta.
-Cambia / Carica Foto dei prodotti
-Le tue 10 foto di GitHub sono già collegate: puoi sostituirle dal dispositivo o ripristinare le originali.
-Salva nel browser
-
-
-Ripristina foto originali
-
-
-Scarica copia HTML con foto
-
-
-Modalità:
-
-
-1 Giocatore
-
-
-2 Squadre
-
-Mescola
-
-
-Ricomincia
-
-
-Coppie trovate
-0 / 10
-
-
-Mosse
-0
-
-
-Punteggio
-0 pt
-
-Squadra 1
-
-Turno ora
-
-
-0 pt
-0 coppie
-Squadra 2
-
-Turno ora
-
-
-0 pt
-0 coppie
-Coppie trovate
-0 / 10
-
-
-Mosse
-0
-
-Trova una coppia per leggere la scheda del prodotto dell'Etna.
-Riapri scheda
-
-Coppia trovata!
-
-
-
-
-Continua a giocare
-
-Perché nasce grazie alla terra dell'Etna
-Queste due carte sono diverse! Guardate bene l'immagine e provate ancora.
-Bravissimi! Tutte le 10 coppie trovate
-
-
-Avete scoperto tutti i tesori dell'Etna!
-Ricomincia
-
-{}
-const ETNA_PRODUCTS = [
-{
-id: 'ciliegia-etna',
-name: "Ciliegia dell'Etna",
-imageFile: 'IMG_4296.jpeg',
-bannerClass: 'bg-[#5c161d] text-[#fff3f5]',
-speech: '«Si coltiva soprattutto nei paesi dell'Etna come Giarre, Sant'Alfio, Milo e Trecastagni. È un frutto antico e pregiato, con tante varietà (come la Mastrantoni), ed è buono e succoso grazie alla terra fertile e al sole del vulcano.»',
-soilLink: 'Cresce sui terreni vulcanici fertili attorno a Giarre, Sant'Alfio, Milo e Trecastagni.'
-},
-{
-id: 'ficodindia-etna',
-name: "Ficodindia dell'Etna",
-imageFile: 'IMG_4295.jpeg',
-bannerClass: 'bg-[#592434] text-[#fff4f8]',
-speech: '«Cresce in zone come Belpasso, Adrano, Biancavilla, Ragalna e Santa Maria di Licodia. Ha colori diversi (giallo, rosso e bianco) e si raccoglie in estate o in autunno: i frutti d'autunno, detti scozzolati o bastardoni, sono i più tipici e gustosi.»',
-soilLink: 'Ama il sole e i terreni asciutti e vulcanici lungo i pendii dell'Etna.'
-},
-{
-id: 'fragola-maletto',
-name: 'Fragola di Maletto',
-imageFile: 'IMG_4297.jpeg',
-bannerClass: 'bg-[#5c1a1c] text-[#fff4f4]',
-speech: '«Si coltiva solo nel comune di Maletto, sulle pendici dell'Etna. È una fragola molto pregiata, dolce e profumata, ma delicata: per questo si vende soprattutto lì vicino, nei mercati della zona.»',
-soilLink: 'La terra vulcanica fresca e ricca di Maletto la fa crescere profumata e saporita.'
-},
-{
-id: 'il-pero',
-name: 'Il Pero',
-imageFile: 'IMG_4307.jpeg',
-bannerClass: 'bg-[#3d4d24] text-[#f7fbf0]',
-speech: '«Sull'Etna ci sono tante varietà antiche di pere (come l'Ucciardone e lo Spineddu) e si raccolgono dalla fine della primavera fino all'autunno. Alcune varietà sono rare, quindi è importante proteggerle.»',
-soilLink: 'Gli alberi di pero trovano nei terreni vulcanici dell'Etna un ambiente favorevole per fare tanti frutti.'
-},
-{
-id: 'mela-cola-gelato-cola',
-name: "Mela Cola e Mela Gelato Cola dell'Etna",
-imageFile: 'IMG_4308.jpeg',
-bannerClass: 'bg-[#591e1a] text-[#fff4f3]',
-speech: '«Sono mele tipiche della zona dell'Etna, coltivate per lo più dentro il Parco. Sono piccole, ma molto sane e saporite, spesso coltivate con metodi naturali o attenti all'ambiente.»',
-soilLink: 'Crescono nella terra ricca dell'Etna e nell'aria fresca dei meleti del Parco.'
-},
-{
-id: 'funghi-etna',
-name: "Funghi dell'Etna",
-imageFile: 'IMG_4309.jpeg',
-bannerClass: 'bg-[#463626] text-[#fbf6ef]',
-speech: '«Crescono nei boschi dell'Etna insieme agli alberi come pini, castagni, faggi e querce, prendendo da loro profumi e sapori particolari. Anche il porcino dell'Etna è famosissimo, ma nei boschi i funghi si osservano e non si toccano senza un adulto esperto.»',
-soilLink: 'Vivono nel bosco, legati agli alberi e alla terra scura e fertile del vulcano.'
-},
-{
-id: 'pistacchio-verde-bronte',
-name: 'Pistacchio Verde di Bronte',
-imageFile: 'IMG_4294.jpeg',
-bannerClass: 'bg-[#2c5429] text-[#f3fbf2]',
-speech: '«Si coltiva quasi solo a Bronte, Adrano, Biancavilla e Ragalna ed è chiamato "oro verde" per il suo colore verde brillante e il profumo forte. La pianta fa più raccolto ad anni alterni e si usa anche per fare creme, granelle, pesto e gelati.»',
-soilLink: 'Cresce su rocce e cenere vulcanica attorno a Bronte, che gli danno colore e sapore.'
-},
-{
-id: 'etna-doc',
-name: 'Etna Doc',
-imageFile: 'IMG_4292.jpeg',
-bannerClass: 'bg-[#461b2e] text-[#fcf3f8]',
-speech: '«È un vino famoso dell'Etna, prodotto con vitigni locali come Nerello Mascalese, Cappuccio, Carricante e Catarratto, in versioni rosse, rosate e bianche. Il Parco aiuta a proteggere questi vigneti perché fanno parte della storia dell'Etna.»',
-soilLink: 'Le viti crescono sulla terra vulcanica e sulla lava dell'Etna, che danno al vino caratteristiche uniche.'
-},
-{
-id: 'miele-etna',
-name: "Miele dell'Etna",
-imageFile: 'IMG_4306.jpeg',
-bannerClass: 'bg-[#6b4415] text-[#fff8eb]',
-speech: '«Le api dell'Etna raccolgono il nettare dai fiori di zagara, castagno, sulla e timo sulle pendici del vulcano. A Zafferana Etnea, la "Città del Miele", si producono mieli profumatissimi e molto apprezzati.»',
-soilLink: 'I fiori profumati che crescono sui terreni ricchi di minerali dell'Etna danno al miele aromi unici.'
-},
-{
-id: 'pesca-etna',
-name: "Pesca dell'Etna",
-imageFile: 'IMG_4304.jpeg',
-bannerClass: 'bg-[#732d1c] text-[#fff5f0]',
-speech: '«Sui versanti dell'Etna, soprattutto tra Adrano, Biancavilla e Bronte, si coltivano pesche dolci e succose come la Tabacchiera dell'Etna, dalla caratteristica forma schiacciata e dal profumo intenso.»',
-soilLink: 'Il sole caldo della Sicilia e la terra vulcanica fertile rendono queste pesche dolcissime e profumate.'
-}
-];
-const STORAGE_KEY = 'tesori_etna_custom_photos_v2';
-const defaultCanvasImages = {};
-let customPhotos = {};
-let savedPhotos = {};
-function showNotice(message, type = 'info') {
-const banner = document.getElementById('notice-banner');
-const box = document.getElementById('notice-box');
-const text = document.getElementById('notice-text');
-if (!banner || !box || !text) return;
-text.textContent = message;
-box.className =
-'rounded-2xl border-2 px-5 py-3.5 font-extrabold text-base sm:text-lg flex items-center justify-between gap-4 ' +
-(type === 'error'
-? 'bg-red-50 border-red-400 text-red-950'
-: 'bg-[#eef6ef] border-[#8fc097] text-[#18381d]');
-banner.classList.remove('hidden');
-}
-function hideNotice() {
-const banner = document.getElementById('notice-banner');
-if (banner) banner.classList.add('hidden');
-}
-function ensureDefaultImages() {
-ETNA_PRODUCTS.forEach((p) => {
-if (!defaultCanvasImages[p.id]) {
-defaultCanvasImages[p.id] = p.imageFile;
-}
-});
-}
-function getActiveImage(productId) {
-if (customPhotos[productId]) return customPhotos[productId];
-const product = ETNA_PRODUCTS.find((p) => p.id === productId);
-return product ? product.imageFile : '';
-}
-function loadSavedPhotos() {
-let embedded = {};
-try {
-const rawEmbedded = document.getElementById('embedded-custom-photos')?.textContent || '{}';
-const parsedEmbedded = JSON.parse(rawEmbedded);
-if (parsedEmbedded && typeof parsedEmbedded === 'object') {
-embedded = parsedEmbedded;
-}
-} catch (err) {
-embedded = {};
-}
-let stored = {};
-try {
-const rawStored = localStorage.getItem(STORAGE_KEY);
-if (rawStored) {
-const parsedStored = JSON.parse(rawStored);
-if (parsedStored && typeof parsedStored === 'object') {
-stored = parsedStored;
-}
-}
-} catch (err) {
-stored = {};
-}
-savedPhotos = { ...embedded, ...stored };
-customPhotos = { ...savedPhotos };
-}
-function savePhotosToStorage() {
-try {
-localStorage.setItem(STORAGE_KEY, JSON.stringify(customPhotos));
-savedPhotos = { ...customPhotos };
-showNotice('Foto salvate nel browser! Riaprendo questo file sullo stesso dispositivo le ritroverai.', 'info');
-} catch (err) {
-showNotice(
-'Non è stato possibile salvare nel browser (le immagini potrebbero essere molto grandi). Puoi comunque usare "Scarica copia HTML con foto"!',
-'error'
-);
-}
-}
-function restoreDefaultPhotos() {
-customPhotos = {};
-savedPhotos = {};
-try {
-localStorage.removeItem(STORAGE_KEY);
-} catch (err) {}
-renderPhotoEditor();
-renderBoard();
-refreshOpenCardImage();
-showNotice('Foto originali di GitHub ripristinate per tutti i 10 prodotti.', 'info');
-}
-function downloadHtmlWithPhotos() {
-try {
-const clone = document.documentElement.cloneNode(true);
-const embeddedEl = clone.querySelector('#embedded-custom-photos');
-if (embeddedEl) {
-embeddedEl.textContent = JSON.stringify(customPhotos);
-}
-clone.querySelector('#photo-panel')?.classList.add('hidden');
-clone.querySelector('#product-card')?.classList.add('hidden');
-clone.querySelector('#victory-panel')?.classList.add('hidden');
-const htmlString = '\n' + clone.outerHTML;
-const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
-const url = URL.createObjectURL(blob);
-const a = document.createElement('a');
-a.href = url;
-a.download = 'memory_etna_con_foto.html';
-document.body.appendChild(a);
-a.click();
-document.body.removeChild(a);
-setTimeout(() => URL.revokeObjectURL(url), 1000);
-showNotice('Copia HTML ("memory_etna_con_foto.html") scaricata con le foto incluse!', 'info');
-} catch (err) {
-showNotice('Impossibile creare il file HTML in questo momento. Puoi usare "Salva nel browser".', 'error');
-}
-}
-let mode = 'solo';
-let deck = [];
-let flippedIndices = [];
-let matchedIds = new Set();
-let moves = 0;
-let score = 0;
-let currentTeam = 1;
-let teamPairs = { 1: 0, 2: 0 };
-let teamScores = { 1: 0, 2: 0 };
-let isLocked = false;
-let lastMatchedProduct = null;
-let lastFinderText = '';
-const boardEl = document.getElementById('game-board');
-const photoPanelEl = document.getElementById('photo-panel');
-const togglePhotoPanelBtn = document.getElementById('toggle-photo-panel-btn');
-const photoEditorGridEl = document.getElementById('photo-editor-grid');
-const savePhotosBtn = document.getElementById('save-photos-btn');
-const restoreAllDefaultsBtn = document.getElementById('restore-all-defaults-btn');
-const downloadHtmlBtn = document.getElementById('download-html-btn');
-const closeNoticeBtn = document.getElementById('close-notice-btn');
-const modeSoloBtn = document.getElementById('mode-solo-btn');
-const modeTeamsBtn = document.getElementById('mode-teams-btn');
-const shuffleBtn = document.getElementById('shuffle-btn');
-const restartBtn = document.getElementById('restart-btn');
-const playAgainBtn = document.getElementById('play-again-btn');
-const soloStatsEl = document.getElementById('solo-stats');
-const teamsStatsEl = document.getElementById('teams-stats');
-const soloPairsEl = document.getElementById('solo-pairs');
-const soloMovesEl = document.getElementById('solo-moves');
-const soloScoreEl = document.getElementById('solo-score');
-const team1CardEl = document.getElementById('team-1-card');
-const team2CardEl = document.getElementById('team-2-card');
-const team1BadgeEl = document.getElementById('team-1-badge');
-const team2BadgeEl = document.getElementById('team-2-badge');
-const team1ScoreEl = document.getElementById('team-1-score');
-const team2ScoreEl = document.getElementById('team-2-score');
-const team1PairsEl = document.getElementById('team-1-pairs');
-const team2PairsEl = document.getElementById('team-2-pairs');
-const teamsPairsTotalEl = document.getElementById('teams-pairs-total');
-const teamsMovesEl = document.getElementById('teams-moves');
-const statusNoteEl = document.getElementById('status-note');
-const reopenCardBtn = document.getElementById('reopen-card-btn');
-const continuePlayBtn = document.getElementById('continue-play-btn');
-const productCardEl = document.getElementById('product-card');
-const cardImageBoxEl = document.getElementById('card-image-box');
-const cardFinderEl = document.getElementById('card-finder');
-const cardTitleEl = document.getElementById('card-title');
-const cardSpeechEl = document.getElementById('card-speech');
-const cardSoilLinkEl = document.getElementById('card-soil-link');
-const missMessageEl = document.getElementById('miss-message');
-const victoryPanelEl = document.getElementById('victory-panel');
-const victoryScoreEl = document.getElementById('victory-score');
-function renderPhotoEditor() {
-photoEditorGridEl.innerHTML = '';
-ETNA_PRODUCTS.forEach((product) => {
-const hasCustom = Boolean(customPhotos[product.id]);
-const item = document.createElement('div');
-item.className =
-'bg-[#faf6ee] border border-[#ddd1bc] rounded-2xl p-3 flex flex-col justify-between gap-2.5';
-item.innerHTML = `
-
-
-
-
-
-${product.name}
-
-
-${hasCustom ? 'Foto temporanea' : 'Foto originale GitHub'}
-
-Carica foto
-Ripristina foto originale
-
-
-`;
-const fileInput = item.querySelector('input[type="file"]');
-fileInput.addEventListener('change', (ev) => {
-const file = ev.target.files && ev.target.files.item(0);
-if (!file) return;
-if (!file.type || !file.type.startsWith('image/')) {
-showNotice('Seleziona un file immagine valido (es. JPG, PNG, WEBP).', 'error');
-return;
-}
-const reader = new FileReader();
-reader.onload = () => {
-if (typeof reader.result === 'string') {
-customPhotos[product.id] = reader.result;
-renderPhotoEditor();
-renderBoard();
-refreshOpenCardImage();
-showNotice(Anteprima aggiornata per "${product.name}". Clicca su "Salva nel browser" per conservarla., 'info');
-}
-};
-reader.onerror = () => {
-showNotice(Errore durante la lettura della foto per "${product.name}"., 'error');
-};
-reader.readAsDataURL(file);
-});
-const resetBtn = item.querySelector('button[data-reset-id]');
-resetBtn.addEventListener('click', () => {
-delete customPhotos[product.id];
-renderPhotoEditor();
-renderBoard();
-refreshOpenCardImage();
-showNotice(Ripristinata la foto originale per "${product.name}"., 'info');
-});
-photoEditorGridEl.appendChild(item);
-});
-}
-function refreshOpenCardImage() {
-if (lastMatchedProduct) {
-cardImageBoxEl.innerHTML = <img src="${getActiveImage(lastMatchedProduct.id)}" alt="${lastMatchedProduct.name}" class="w-full h-full object-cover" />;
-}
-}
-function createDeck() {
-const cards = [];
-ETNA_PRODUCTS.forEach((product) => {
-cards.push({ ...product, copy: 1 });
-cards.push({ ...product, copy: 2 });
-});
-for (let i = cards.length - 1; i > 0; i--) {
-const j = Math.floor(Math.random() * (i + 1));
-const tmp = cards[i];
-cards[i] = cards[j];
-cards[j] = tmp;
-}
-return cards;
-}
-function syncCardBar() {
-if (!lastMatchedProduct) {
-reopenCardBtn.disabled = true;
-reopenCardBtn.textContent = 'Riapri scheda';
-statusNoteEl.textContent = 'Trova una coppia per leggere la scheda del prodotto dell'Etna.';
-return;
-}
-reopenCardBtn.disabled = false;
-reopenCardBtn.textContent = Riapri scheda (${lastMatchedProduct.name});
-statusNoteEl.textContent = Ultima coppia trovata: ${lastMatchedProduct.name}.;
-}
-function openProductCard(product, finderText) {
-lastMatchedProduct = product;
-lastFinderText = finderText;
-missMessageEl.classList.add('hidden');
-refreshOpenCardImage();
-cardFinderEl.textContent = finderText;
-cardTitleEl.textContent = product.name;
-cardSpeechEl.textContent = product.speech;
-cardSoilLinkEl.textContent = product.soilLink;
-productCardEl.classList.remove('hidden');
-syncCardBar();
-}
-function syncStats() {
-const isSolo = mode === 'solo';
-modeSoloBtn.setAttribute('aria-pressed', String(isSolo));
-modeTeamsBtn.setAttribute('aria-pressed', String(!isSolo));
-modeSoloBtn.className =
-'min-h-[54px] px-5 py-2.5 rounded-xl font-extrabold text-base sm:text-lg border transition cursor-pointer ' +
-(isSolo
-? 'bg-[#2d5a33] text-[#fffdf9] border-[#224627]'
-: 'bg-[#f7f2e7] hover:bg-[#ede3d0] text-[#1c1b19] border-[#d4c7b2]');
-modeTeamsBtn.className =
-'min-h-[54px] px-5 py-2.5 rounded-xl font-extrabold text-base sm:text-lg border transition cursor-pointer ' +
-(!isSolo
-? 'bg-[#2d5a33] text-[#fffdf9] border-[#224627]'
-: 'bg-[#f7f2e7] hover:bg-[#ede3d0] text-[#1c1b19] border-[#d4c7b2]');
-soloStatsEl.classList.toggle('hidden', !isSolo);
-teamsStatsEl.classList.toggle('hidden', isSolo);
-soloPairsEl.textContent = ${matchedIds.size} / ${ETNA_PRODUCTS.length};
-soloMovesEl.textContent = String(moves);
-soloScoreEl.textContent = ${score} pt;
-team1ScoreEl.textContent = ${teamScores[1]} pt;
-team2ScoreEl.textContent = ${teamScores[2]} pt;
-team1PairsEl.textContent = ${teamPairs[1]} ${teamPairs[1] === 1 ? 'coppia' : 'coppie'};
-team2PairsEl.textContent = ${teamPairs[2]} ${teamPairs[2] === 1 ? 'coppia' : 'coppie'};
-teamsPairsTotalEl.textContent = ${matchedIds.size} / ${ETNA_PRODUCTS.length};
-teamsMovesEl.textContent = String(moves);
-const isTeam1 = currentTeam === 1;
-team1BadgeEl.classList.toggle('hidden', !isTeam1);
-team2BadgeEl.classList.toggle('hidden', isTeam1);
-team1CardEl.className =
-'rounded-2xl px-5 py-3.5 transition ' +
-(isTeam1
-? 'bg-[#fffdf9] border-2 border-[#242220]'
-: 'bg-[#fffdf9] border border-[#ded4c3] opacity-75');
-team2CardEl.className =
-'rounded-2xl px-5 py-3.5 transition ' +
-(!isTeam1
-? 'bg-[#fffdf9] border-2 border-[#242220]'
-: 'bg-[#fffdf9] border border-[#ded4c3] opacity-75');
-}
-function renderBoard() {
-boardEl.innerHTML = '';
-deck.forEach((card, idx) => {
-const isMatched = matchedIds.has(card.id);
-const btn = document.createElement('button');
-btn.type = 'button';
-btn.dataset.index = String(idx);
-btn.setAttribute('role', 'gridcell');
-btn.setAttribute(
-'aria-label',
-isMatched ? ${card.name}, coppia trovata : Carta ${idx + 1}, coperta
-);
-btn.className =
-'memory-card w-full rounded-2xl focus:outline-none focus:ring-4 focus:ring-[#2d5a33]/40' +
-(isMatched ? ' is-matched' : '');
-btn.innerHTML = `
-
-
-
-Etna
-
-
-
-
-
-
-
-
-Tocca
-
-${card.name}
-`;
-btn.addEventListener('click', () => handleCardClick(idx));
-boardEl.appendChild(btn);
-});
-}
-function handleCardClick(idx) {
-try {
-if (isLocked) return;
-const card = deck[idx];
-const el = boardEl.children[idx];
-if (!card || !el) return;
-if (matchedIds.has(card.id) || flippedIndices.includes(idx)) {
-return;
-}
-el.classList.add('is-flipped');
-el.setAttribute('aria-label', ${card.name}, scoperta);
-flippedIndices.push(idx);
-if (flippedIndices.length === 2) {
-isLocked = true;
-moves += 1;
-syncStats();
-const [firstIdx, secondIdx] = flippedIndices;
-const firstCard = deck[firstIdx];
-const secondCard = deck[secondIdx];
-const firstEl = boardEl.children[firstIdx];
-const secondEl = boardEl.children[secondIdx];
-if (firstCard.id === secondCard.id) {
-setTimeout(() => {
-matchedIds.add(firstCard.id);
-firstEl.classList.add('is-matched');
-secondEl.classList.add('is-matched');
-firstEl.setAttribute('aria-label', ${firstCard.name}, coppia trovata);
-secondEl.setAttribute('aria-label', ${secondCard.name}, coppia trovata);
-let finderText = '1 Giocatore · +10 pt';
-if (mode === 'solo') {
-score += 10;
-} else {
-teamPairs[currentTeam] += 1;
-teamScores[currentTeam] += 10;
-finderText = Squadra ${currentTeam} · +10 pt;
-}
-syncStats();
-openProductCard(firstCard, finderText);
-flippedIndices = [];
-isLocked = false;
-if (matchedIds.size === ETNA_PRODUCTS.length) {
-setTimeout(() => {
-if (mode === 'teams') {
-if (teamScores[1] > teamScores[2]) {
-victoryScoreEl.textContent = Ha vinto la Squadra 1 (${teamScores[1]} pt a ${teamScores[2]} pt) in ${moves} mosse!;
-} else if (teamScores[2] > teamScores[1]) {
-victoryScoreEl.textContent = Ha vinto la Squadra 2 (${teamScores[2]} pt a ${teamScores[1]} pt) in ${moves} mosse!;
-} else {
-victoryScoreEl.textContent = Che pareggio! ${teamScores[1]} pt a ${teamScores[2]} pt in ${moves} mosse!;
-}
-} else {
-victoryScoreEl.textContent = Punteggio finale: ${score} pt in ${moves} mosse!;
-}
-victoryPanelEl.classList.remove('hidden');
-victoryPanelEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}, 420);
-}
-}, 260);
-} else {
-firstEl.classList.add('is-mismatch');
-secondEl.classList.add('is-mismatch');
-missMessageEl.classList.remove('hidden');
-setTimeout(() => {
-firstEl.classList.remove('is-flipped', 'is-mismatch');
-secondEl.classList.remove('is-flipped', 'is-mismatch');
-firstEl.setAttribute('aria-label', Carta ${firstIdx + 1}, coperta);
-secondEl.setAttribute('aria-label', Carta ${secondIdx + 1}, coperta);
-missMessageEl.classList.add('hidden');
-if (mode === 'teams') {
-currentTeam = currentTeam === 1 ? 2 : 1;
-}
-syncStats();
-flippedIndices = [];
-isLocked = false;
-}, 1050);
-}
-}
-} catch (err) {
-showNotice('Si è verificato un piccolo imprevisto. Clicca su "Ricomincia" per continuare.', 'error');
-}
-}
-function startGame() {
-try {
-hideNotice();
-matchedIds = new Set();
-flippedIndices = [];
-moves = 0;
-score = 0;
-currentTeam = 1;
-teamPairs = { 1: 0, 2: 0 };
-teamScores = { 1: 0, 2: 0 };
-isLocked = false;
-lastMatchedProduct = null;
-lastFinderText = '';
-deck = createDeck();
-productCardEl.classList.add('hidden');
-missMessageEl.classList.add('hidden');
-victoryPanelEl.classList.add('hidden');
-syncCardBar();
-syncStats();
-renderBoard();
-} catch (err) {
-showNotice('Impossibile avviare la partita. Riprova tra un attimo.', 'error');
-}
-}
-closeNoticeBtn.addEventListener('click', hideNotice);
-togglePhotoPanelBtn.addEventListener('click', () => {
-const isHidden = photoPanelEl.classList.toggle('hidden');
-togglePhotoPanelBtn.setAttribute('aria-expanded', String(!isHidden));
-if (!isHidden) {
-renderPhotoEditor();
-}
-});
-savePhotosBtn.addEventListener('click', savePhotosToStorage);
-restoreAllDefaultsBtn.addEventListener('click', restoreDefaultPhotos);
-downloadHtmlBtn.addEventListener('click', downloadHtmlWithPhotos);
-modeSoloBtn.addEventListener('click', () => {
-if (mode !== 'solo') {
-mode = 'solo';
-startGame();
-}
-});
-modeTeamsBtn.addEventListener('click', () => {
-if (mode !== 'teams') {
-mode = 'teams';
-startGame();
-}
-});
-shuffleBtn.addEventListener('click', startGame);
-restartBtn.addEventListener('click', startGame);
-playAgainBtn.addEventListener('click', startGame);
-continuePlayBtn.addEventListener('click', () => {
-productCardEl.classList.add('hidden');
-syncCardBar();
-});
-reopenCardBtn.addEventListener('click', () => {
-if (lastMatchedProduct) {
-openProductCard(lastMatchedProduct, lastFinderText);
-}
-});
-window.addEventListener('DOMContentLoaded', () => {
-try {
-ensureDefaultImages();
-} catch (err) {}
-try {
-loadSavedPhotos();
-} catch (err) {
-customPhotos = {};
-savedPhotos = {};
-}
-try {
-renderPhotoEditor();
-} catch (err) {}
-startGame();
-});
-if (document.readyState === 'complete' || document.readyState === 'interactive') {
-if (!deck || deck.length === 0) {
-try {
-ensureDefaultImages();
-} catch (err) {}
-try {
-loadSavedPhotos();
-} catch (err) {
-customPhotos = {};
-savedPhotos = {};
-}
-try {
-renderPhotoEditor();
-} catch (err) {}
-startGame();
-}
-}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Tesori dell'Etna</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-warm: #f6f1e7;
+      --surface-card: #fffdf9;
+      --basalt: #242220;
+      --ink-main: #1c1b19;
+      --ink-soft: #544f47;
+      --line-warm: #ded4c3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-warm);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(217, 145, 58, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(68, 122, 82, 0.13) 0%, transparent 42%);
+      color: var(--ink-main);
+      min-height: 100vh;
+      margin: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .memory-card {
+      perspective: 1100px;
+      cursor: pointer;
+      min-height: 175px;
+    }
+
+    @media (min-width: 640px) {
+      .memory-card {
+        min-height: 195px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .memory-card {
+        min-height: 210px;
+      }
+    }
+
+    .memory-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .memory-card.is-flipped .memory-card-inner,
+    .memory-card.is-matched .memory-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .memory-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.15rem;
+      overflow: hidden;
+    }
+
+    .memory-front {
+      transform: rotateY(180deg);
+    }
+
+    @keyframes popMatch {
+      0% { transform: rotateY(180deg) scale(1); }
+      45% { transform: rotateY(180deg) scale(1.04); }
+      100% { transform: rotateY(180deg) scale(1); }
+    }
+
+    .memory-card.is-matched .memory-card-inner {
+      animation: popMatch 0.38s ease-out forwards;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: rotateY(180deg) translateX(0); }
+      25% { transform: rotateY(180deg) translateX(-6px); }
+      75% { transform: rotateY(180deg) translateX(6px); }
+    }
+
+    .memory-card.is-mismatch .memory-card-inner {
+      animation: gentleShake 0.32s ease-in-out;
+    }
+  </style>
+</head>
+<body class="flex flex-col">
+  <!-- Messaggio di avviso/stato interno -->
+  <div id="notice-banner" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
+    <div id="notice-box" class="rounded-2xl border-2 px-5 py-3.5 font-extrabold text-base sm:text-lg flex items-center justify-between gap-4">
+      <span id="notice-text"></span>
+      <button
+        id="close-notice-btn"
+        type="button"
+        class="shrink-0 px-3.5 py-1.5 rounded-xl bg-[#242220] text-[#fffdf9] text-sm font-extrabold cursor-pointer"
+      >
+        Chiudi
+      </button>
+    </div>
+  </div>
+
+  <!-- Intestazione LIM e pulsante Cambia / Carica Foto -->
+  <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-2">
+    <div class="bg-[#fffdf9] border border-[#ded4c3] rounded-2xl px-5 py-4 sm:px-7 sm:py-5 shadow-xs">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <span class="inline-block text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#2d5a33] bg-[#e9f3ea] border border-[#c7dec9] px-3.5 py-1 rounded-full">
+            La terra fertile dell'Etna · Classe 4ª Scuola Primaria
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-black text-[#1c1b19] mt-2">
+            I Tesori dell'Etna
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="toggle-photo-panel-btn"
+            type="button"
+            class="min-h-[52px] px-5 py-2.5 rounded-xl bg-[#2d5a33] hover:bg-[#234728] text-[#fffdf9] font-extrabold text-base sm:text-lg transition cursor-pointer"
+            aria-expanded="false"
+          >
+            Cambia / Carica Foto
+          </button>
+          <span class="min-h-[52px] inline-flex items-center px-4 py-2 rounded-xl bg-[#242220] text-[#fffdf9] font-extrabold text-sm sm:text-base">
+            10 coppie · 20 carte
+          </span>
+        </div>
+      </div>
+
+      <p class="mt-2.5 text-base sm:text-xl font-bold text-[#37332d] leading-relaxed">
+        Trova le coppie uguali dei prodotti dell'Etna! Ogni volta che indovini una coppia, scopriamo dov'è coltivata o nasce e com'è fatta.
+      </p>
+
+      <!-- Pannello Cambia / Carica Foto -->
+      <section
+        id="photo-panel"
+        aria-label="Pannello Cambia o Carica Foto"
+        class="hidden mt-5 pt-5 border-t border-[#e5dccb]"
+      >
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-[#1c1b19]">
+              Cambia / Carica Foto dei prodotti
+            </h2>
+            <p class="text-sm sm:text-base font-bold text-[#544f47]">
+              Scegli una foto dal dispositivo per ogni prodotto: vedi subito l'anteprima e puoi salvare nel browser o scaricare una copia HTML con le foto incluse.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="save-photos-btn"
+              type="button"
+              class="min-h-[46px] px-4 py-2 rounded-xl bg-[#2d5a33] hover:bg-[#224627] text-[#fffdf9] font-extrabold text-sm sm:text-base transition cursor-pointer"
+            >
+              Salva nel browser
+            </button>
+            <button
+              id="restore-all-defaults-btn"
+              type="button"
+              class="min-h-[46px] px-4 py-2 rounded-xl bg-[#f2ebe0] hover:bg-[#e6dac7] text-[#1c1b19] border border-[#cec1ab] font-extrabold text-sm sm:text-base transition cursor-pointer"
+            >
+              Ripristina foto predefinite
+            </button>
+            <button
+              id="download-html-btn"
+              type="button"
+              class="min-h-[46px] px-4 py-2 rounded-xl bg-[#242220] hover:bg-[#383531] text-[#fffdf9] font-extrabold text-sm sm:text-base transition cursor-pointer"
+            >
+              Scarica copia HTML con foto
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-4 bg-[#faf6ee] border border-[#ddd1bc] rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <label for="github-base-url" class="text-sm font-black text-[#1c1b19] shrink-0">
+            Cartella GitHub (opzionale):
+          </label>
+          <input
+            id="github-base-url"
+            type="text"
+            placeholder="Es. https://raw.githubusercontent.com/utente/repo/main/"
+            class="flex-1 min-h-[42px] px-3.5 py-2 rounded-xl bg-[#fffdf9] border border-[#cec1ab] text-sm font-bold text-[#1c1b19]"
+          />
+          <button
+            id="apply-github-url-btn"
+            type="button"
+            class="min-h-[42px] px-4 py-2 rounded-xl bg-[#2d5a33] hover:bg-[#224627] text-[#fffdf9] font-extrabold text-xs sm:text-sm cursor-pointer transition"
+          >
+            Applica link
+          </button>
+        </div>
+
+        <div id="photo-editor-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </section>
+    </div>
+  </header>
+
+  <!-- Barra modalità, pulsanti Mescola / Ricomincia e Contatori grandi -->
+  <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-2" aria-label="Controlli e punteggi">
+    <div class="bg-[#fffdf9] border border-[#ded4c3] rounded-2xl p-3.5 sm:p-4 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-[#544f47] mr-1">
+          Modalità:
+        </span>
+        <button
+          id="mode-solo-btn"
+          type="button"
+          class="min-h-[54px] px-5 py-2.5 rounded-xl font-extrabold text-base sm:text-lg border transition cursor-pointer"
+          aria-pressed="true"
+        >
+          1 Giocatore
+        </button>
+        <button
+          id="mode-teams-btn"
+          type="button"
+          class="min-h-[54px] px-5 py-2.5 rounded-xl font-extrabold text-base sm:text-lg border transition cursor-pointer"
+          aria-pressed="false"
+        >
+          2 Squadre
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          id="shuffle-btn"
+          type="button"
+          class="min-h-[54px] px-5 py-2.5 rounded-xl bg-[#f1e9da] hover:bg-[#e5dac5] active:scale-[0.99] text-[#1c1b19] border border-[#cec1ab] font-extrabold text-base sm:text-lg transition cursor-pointer"
+        >
+          Mescola
+        </button>
+        <button
+          id="restart-btn"
+          type="button"
+          class="min-h-[54px] px-5 py-2.5 rounded-xl bg-[#242220] hover:bg-[#383531] active:scale-[0.99] text-[#fffdf9] font-extrabold text-base sm:text-lg transition cursor-pointer"
+        >
+          Ricomincia
+        </button>
+      </div>
+    </div>
+
+    <!-- Contatori grandi: 1 Giocatore -->
+    <div id="solo-stats" class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="bg-[#fffdf9] border border-[#ded4c3] rounded-2xl px-5 py-3.5">
+        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#544f47]">Coppie trovate</div>
+        <div id="solo-pairs" class="text-3xl sm:text-4xl font-black text-[#1c1b19] mt-0.5">0 / 10</div>
+      </div>
+      <div class="bg-[#fffdf9] border border-[#ded4c3] rounded-2xl px-5 py-3.5">
+        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#544f47]">Mosse</div>
+        <div id="solo-moves" class="text-3xl sm:text-4xl font-black text-[#1c1b19] mt-0.5">0</div>
+      </div>
+      <div class="bg-[#fffdf9] border border-[#ded4c3] rounded-2xl px-5 py-3.5">
+        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#544f47]">Punteggio</div>
+        <div id="solo-score" class="text-3xl sm:text-4xl font-black text-[#2d5a33] mt-0.5">0 pt</div>
+      </div>
+    </div>
+
+    <!-- Contatori grandi: 2 Squadre -->
+    <div id="teams-stats" class="hidden mt-3 grid grid-cols-1 md:grid-cols-4 gap-3">
+      <div id="team-1-card" class="bg-[#fffdf9] border-2 border-[#242220] rounded-2xl px-5 py-3.5 transition">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xl sm:text-2xl font-black text-[#1c1b19]">Squadra 1</span>
+          <span id="team-1-badge" class="text-xs font-extrabold uppercase tracking-wider bg-[#242220] text-[#fffdf9] px-3 py-1 rounded-full">
+            Turno ora
+          </span>
+        </div>
+        <div id="team-1-score" class="text-3xl sm:text-4xl font-black text-[#2d5a33] mt-1">0 pt</div>
+        <div id="team-1-pairs" class="text-sm font-extrabold text-[#544f47]">0 coppie</div>
+      </div>
+
+      <div id="team-2-card" class="bg-[#fffdf9] border border-[#ded4c3] rounded-2xl px-5 py-3.5 opacity-80 transition">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xl sm:text-2xl font-black text-[#1c1b19]">Squadra 2</span>
+          <span id="team-2-badge" class="hidden text-xs font-extrabold uppercase tracking-wider bg-[#242220] text-[#fffdf9] px-3 py-1 rounded-full">
+            Turno ora
+          </span>
+        </div>
+        <div id="team-2-score" class="text-3xl sm:text-4xl font-black text-[#2d5a33] mt-1">0 pt</div>
+        <div id="team-2-pairs" class="text-sm font-extrabold text-[#544f47]">0 coppie</div>
+      </div>
+
+      <div class="bg-[#fffdf9] border border-[#ded4c3] rounded-2xl px-5 py-3.5">
+        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#544f47]">Coppie trovate</div>
+        <div id="teams-pairs-total" class="text-3xl sm:text-4xl font-black text-[#1c1b19] mt-0.5">0 / 10</div>
+      </div>
+      <div class="bg-[#fffdf9] border border-[#ded4c3] rounded-2xl px-5 py-3.5">
+        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#544f47]">Mosse</div>
+        <div id="teams-moves" class="text-3xl sm:text-4xl font-black text-[#1c1b19] mt-0.5">0</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barra scheda descrittiva e pulsante Riapri scheda -->
+  <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-2" aria-live="polite">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+      <p id="status-note" class="text-base sm:text-lg font-bold text-[#4a453d]">
+        Trova una coppia per leggere la scheda del prodotto dell'Etna.
+      </p>
+      <button
+        id="reopen-card-btn"
+        type="button"
+        disabled
+        class="min-h-[52px] px-5 py-2.5 rounded-xl bg-[#fffdf9] hover:bg-[#f2ebe0] disabled:opacity-45 disabled:cursor-not-allowed text-[#1c1b19] border-2 border-[#242220] font-extrabold text-base sm:text-lg transition cursor-pointer"
+      >
+        Riapri scheda
+      </button>
+    </div>
+
+    <!-- Scheda descrittiva quando si trova una coppia -->
+    <article
+      id="product-card"
+      class="hidden rounded-2xl border-2 border-[#242220] bg-[#fffdf9] p-5 sm:p-6 shadow-md"
+    >
+      <div class="flex flex-col lg:flex-row items-start gap-5">
+        <div
+          id="card-image-box"
+          class="w-full sm:w-80 h-56 rounded-xl border border-[#ded4c3] overflow-hidden shrink-0 bg-[#f2ebe0]"
+        ></div>
+
+        <div class="flex-1 space-y-3.5 w-full">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="bg-[#2d5a33] text-[#fffdf9] text-xs sm:text-sm font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+                Coppia trovata!
+              </span>
+              <span id="card-finder" class="bg-[#f2ebe0] text-[#1c1b19] border border-[#cec1ab] text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full"></span>
+            </div>
+            <button
+              id="continue-play-btn"
+              type="button"
+              class="min-h-[54px] px-6 py-2.5 rounded-xl bg-[#242220] hover:bg-[#383531] text-[#fffdf9] font-extrabold text-base sm:text-lg transition cursor-pointer"
+            >
+              Continua a giocare
+            </button>
+          </div>
+
+          <h2 id="card-title" class="text-2xl sm:text-4xl font-black text-[#1c1b19]"></h2>
+
+          <div class="bg-[#faf6ee] border border-[#e5dccb] rounded-2xl p-4">
+            <p id="card-speech" class="text-base sm:text-xl font-extrabold text-[#1c1b19] leading-relaxed"></p>
+          </div>
+
+          <div class="bg-[#eef6ef] border border-[#c5dec8] rounded-2xl p-4">
+            <div class="text-xs sm:text-sm font-black uppercase tracking-wider text-[#2d5a33] mb-1">
+              Perché nasce grazie alla terra dell'Etna
+            </div>
+            <p id="card-soil-link" class="text-base sm:text-xl font-bold text-[#1c1b19] leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Messaggio quando due carte non combaciano -->
+    <div
+      id="miss-message"
+      class="hidden rounded-xl border border-[#d5c8b3] bg-[#f2ebe0] text-[#24211d] px-4 py-3.5 text-center font-extrabold text-base sm:text-lg"
+    >
+      Queste due carte sono diverse! Guardate bene l'immagine e provate ancora.
+    </div>
+  </section>
+
+  <!-- Griglia delle carte -->
+  <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-10 flex-1">
+    <div
+      id="game-board"
+      role="grid"
+      aria-label="Tabellone Memory dei prodotti dell'Etna"
+      class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4"
+    ></div>
+
+    <!-- Pannello finale di completamento -->
+    <section
+      id="victory-panel"
+      class="hidden mt-8 rounded-2xl border-2 border-[#242220] bg-[#fffdf9] p-6 sm:p-8 text-center shadow-md"
+    >
+      <span class="inline-block text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#2d5a33] bg-[#e9f3ea] px-4 py-1 rounded-full">
+        Bravissimi! Tutte le coppie trovate
+      </span>
+      <h2 class="text-2xl sm:text-4xl font-black text-[#1c1b19] mt-2">
+        Avete scoperto tutti i tesori dell'Etna!
+      </h2>
+      <p id="victory-score" class="mt-2 text-xl sm:text-2xl font-black text-[#2d5a33]"></p>
+      <button
+        id="play-again-btn"
+        type="button"
+        class="mt-6 min-h-[56px] px-8 py-3 rounded-xl bg-[#242220] hover:bg-[#383531] active:scale-[0.99] text-[#fffdf9] font-extrabold text-lg transition cursor-pointer"
+      >
+        Ricomincia
+      </button>
+    </section>
+  </main>
+
+  <!-- Dati pre-incorporati esportati (se scaricati con "Scarica copia HTML con foto") -->
+  <script id="embedded-custom-photos" type="application/json">{}</script>
+
+  <script>
+    /**
+     * Prodotti dell'Etna (10 coppie / 20 carte) con i nomi file .jpeg predefiniti
+     * e schede didattiche per una classe 4ª della scuola primaria.
+     */
+    const ETNA_PRODUCTS = [
+      {
+        id: 'ciliegia-etna',
+        name: "Ciliegia dell'Etna",
+        photoSrc: 'IMG_4296.jpeg',
+        bannerClass: 'bg-[#5c161d] text-[#fff3f5]',
+        speech: '«Si coltiva soprattutto nei paesi dell\'Etna come Giarre, Sant\'Alfio, Milo e Trecastagni. È un frutto antico e pregiato, con tante varietà (come la Mastrantoni), ed è buono e succoso grazie alla terra fertile e al sole del vulcano.»',
+        soilLink: 'Cresce sui terreni vulcanici fertili attorno a Giarre, Sant\'Alfio, Milo e Trecastagni.'
+      },
+      {
+        id: 'ficodindia-etna',
+        name: "Ficodindia dell'Etna",
+        photoSrc: 'IMG_4295.jpeg',
+        bannerClass: 'bg-[#592434] text-[#fff4f8]',
+        speech: '«Cresce in zone come Belpasso, Adrano, Biancavilla, Ragalna e Santa Maria di Licodia. Ha colori diversi (giallo, rosso e bianco) e si raccoglie in estate o in autunno: i frutti d\'autunno, detti scozzolati o bastardoni, sono i più tipici e gustosi.»',
+        soilLink: 'Ama il sole e i terreni asciutti e vulcanici lungo i pendii dell\'Etna.'
+      },
+      {
+        id: 'fragola-maletto',
+        name: 'Fragola di Maletto',
+        photoSrc: 'IMG_4297.jpeg',
+        bannerClass: 'bg-[#5c1a1c] text-[#fff4f4]',
+        speech: '«Si coltiva solo nel comune di Maletto, sulle pendici dell\'Etna. È una fragola molto pregiata, dolce e profumata, ma delicata: per questo si vende soprattutto lì vicino, nei mercati della zona.»',
+        soilLink: 'La terra vulcanica fresca e ricca di Maletto la fa crescere profumata e saporita.'
+      },
+      {
+        id: 'il-pero',
+        name: 'Il Pero',
+        photoSrc: 'IMG_4307.jpeg',
+        bannerClass: 'bg-[#3d4d24] text-[#f7fbf0]',
+        speech: '«Sull\'Etna ci sono tante varietà antiche di pere (come l\'Ucciardone e lo Spineddu) e si raccolgono dalla fine della primavera fino all\'autunno. Alcune varietà sono rare, quindi è importante proteggerle.»',
+        soilLink: 'Gli alberi di pero trovano nei terreni vulcanici dell\'Etna un ambiente favorevole per fare tanti frutti.'
+      },
+      {
+        id: 'mela-cola-gelato-cola',
+        name: "Mela Cola e Mela Gelato Cola dell'Etna",
+        photoSrc: 'IMG_4308.jpeg',
+        bannerClass: 'bg-[#591e1a] text-[#fff4f3]',
+        speech: '«Sono mele tipiche della zona dell\'Etna, coltivate per lo più dentro il Parco. Sono piccole, ma molto sane e saporite, spesso coltivate con metodi naturali o attenti all\'ambiente.»',
+        soilLink: 'Crescono nella terra ricca dell\'Etna e nell\'aria fresca dei meleti del Parco.'
+      },
+      {
+        id: 'funghi-etna',
+        name: "Funghi dell'Etna",
+        photoSrc: 'IMG_4309.jpeg',
+        bannerClass: 'bg-[#463626] text-[#fbf6ef]',
+        speech: '«Crescono nei boschi dell\'Etna insieme agli alberi come pini, castagni, faggi e querce, prendendo da loro profumi e sapori particolari. Anche il porcino dell\'Etna è famosissimo, ma nei boschi i funghi si osservano e non si toccano senza un adulto esperto.»',
+        soilLink: 'Vivono nel bosco, legati agli alberi e alla terra scura e fertile del vulcano.'
+      },
+      {
+        id: 'pistacchio-verde-bronte',
+        name: 'Pistacchio Verde di Bronte',
+        photoSrc: 'IMG_4294.jpeg',
+        bannerClass: 'bg-[#2c5429] text-[#f3fbf2]',
+        speech: '«Si coltiva quasi solo a Bronte, Adrano, Biancavilla e Ragalna ed è chiamato "oro verde" per il suo colore verde brillante e il profumo forte. La pianta fa più raccolto ad anni alterni e si usa anche per fare creme, granelle, pesto e gelati.»',
+        soilLink: 'Cresce su rocce e cenere vulcanica attorno a Bronte, che gli danno colore e sapore.'
+      },
+      {
+        id: 'etna-doc',
+        name: 'Etna Doc',
+        photoSrc: 'IMG_4292.jpeg',
+        bannerClass: 'bg-[#461b2e] text-[#fcf3f8]',
+        speech: '«È un vino famoso dell\'Etna, prodotto con vitigni locali come Nerello Mascalese, Cappuccio, Carricante e Catarratto, in versioni rosse, rosate e bianche. Il Parco aiuta a proteggere questi vigneti perché fanno parte della storia dell\'Etna.»',
+        soilLink: 'Le viti crescono sulla terra vulcanica e sulla lava dell\'Etna, che danno al vino caratteristiche uniche.'
+      },
+      {
+        id: 'miele-etna',
+        name: "Miele dell'Etna",
+        photoSrc: 'IMG_4306.jpeg',
+        bannerClass: 'bg-[#6b4412] text-[#fff8e7]',
+        speech: '«Le api dell\'Etna bottinano tra i tanti fiori spontanei del vulcano, in zone come Zafferana Etnea, nota come la "città del miele". A seconda dei fiori di stagione nascono mieli diversi e profumati, come quelli di agrumi, castagno, timo e sulla.»',
+        soilLink: 'I fiori che sbocciano sui terreni vulcanici e nei boschi dell\'Etna regalano alle api nettare ricco e profumato.'
+      },
+      {
+        id: 'pesca-etna',
+        name: "Pesca dell'Etna",
+        photoSrc: 'IMG_4304.jpeg',
+        bannerClass: 'bg-[#6b2d18] text-[#fff4ef]',
+        speech: '«Tra le specialità più amate c\'è la pesca Tabacchiera dell\'Etna, riconoscibile per la forma schiacciata, la buccia vellutata e la polpa bianca, dolce e profumata. Matura in estate sui pendii soleggiati del vulcano.»',
+        soilLink: 'I terreni vulcanici fertili e ben drenati dell\'Etna aiutano la pianta a produrre frutti dolci e saporiti.'
+      }
+    ];
+
+    const STORAGE_KEY = 'tesori_etna_custom_photos_v1';
+    const GITHUB_URL_KEY = 'tesori_etna_github_base_url_v1';
+    const DEFAULT_GITHUB_BASE_URL = 'https://raw.githubusercontent.com/lucreziamariaromanelli-eng/Memory-Etna/main/';
+    let customPhotos = {};
+    let savedPhotos = {};
+    let githubBaseUrl = DEFAULT_GITHUB_BASE_URL;
+    function showNotice(message, type = 'info') {
+      const banner = document.getElementById('notice-banner');
+      const box = document.getElementById('notice-box');
+      const text = document.getElementById('notice-text');
+      if (!banner || !box || !text) return;
+
+      text.textContent = message;
+      box.className =
+        'rounded-2xl border-2 px-5 py-3.5 font-extrabold text-base sm:text-lg flex items-center justify-between gap-4 ' +
+        (type === 'error'
+          ? 'bg-red-50 border-red-400 text-red-950'
+          : 'bg-[#eef6ef] border-[#8fc097] text-[#18381d]');
+      banner.classList.remove('hidden');
+    }
+
+    function hideNotice() {
+      const banner = document.getElementById('notice-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function getActiveImage(productId) {
+      if (customPhotos[productId]) return customPhotos[productId];
+      const product = ETNA_PRODUCTS.find((p) => p.id === productId);
+      if (!product) return '';
+      const cleanBase = (githubBaseUrl || '').trim();
+      if (cleanBase) {
+        return cleanBase.endsWith('/') ? cleanBase + product.photoSrc : cleanBase + '/' + product.photoSrc;
+      }
+      return product.photoSrc;
+    }
+
+    function renderCardMediaHtml(productId, altText, imgClass = 'w-full h-full object-cover') {
+      const product = ETNA_PRODUCTS.find((p) => p.id === productId);
+      const label = product ? product.name : altText;
+      const src = getActiveImage(productId);
+      return `
+        <div class="relative w-full h-full flex items-center justify-center bg-[#f2ebe0]">
+          <img
+            src="${src}"
+            alt="${altText}"
+            class="${imgClass}"
+            onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+          />
+          <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-3 text-center bg-[#f5efe3] text-[#37332d]">
+            <span class="text-xs font-black uppercase tracking-wider text-[#2d5a33] mb-1">Tesoro dell'Etna</span>
+            <span class="text-sm font-extrabold leading-snug">${label}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function loadSavedPhotos() {
+      let embedded = {};
+      try {
+        const rawEmbedded = document.getElementById('embedded-custom-photos')?.textContent || '{}';
+        const parsedEmbedded = JSON.parse(rawEmbedded);
+        if (parsedEmbedded && typeof parsedEmbedded === 'object') {
+          embedded = parsedEmbedded;
+        }
+      } catch (err) {
+        embedded = {};
+      }
+
+      let stored = {};
+      try {
+        const rawStored = localStorage.getItem(STORAGE_KEY);
+        if (rawStored) {
+          const parsedStored = JSON.parse(rawStored);
+          if (parsedStored && typeof parsedStored === 'object') {
+            stored = parsedStored;
+          }
+        }
+      } catch (err) {
+        stored = {};
+      }
+
+      savedPhotos = { ...embedded, ...stored };
+      customPhotos = { ...savedPhotos };
+
+      try {
+        const storedUrl = localStorage.getItem(GITHUB_URL_KEY);
+        githubBaseUrl = storedUrl !== null ? storedUrl : DEFAULT_GITHUB_BASE_URL;
+      } catch (err) {
+        githubBaseUrl = DEFAULT_GITHUB_BASE_URL;
+      }
+      const urlInput = document.getElementById('github-base-url');
+      if (urlInput) {
+        urlInput.value = githubBaseUrl;
+      }
+    }
+
+    function savePhotosToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(customPhotos));
+        savedPhotos = { ...customPhotos };
+        showNotice('Foto salvate nel browser per questo dispositivo!', 'info');
+      } catch (err) {
+        showNotice('Impossibile salvare nel browser: spazio disponibile esaurito o bloccato.', 'error');
+      }
+    }
+
+    function restoreDefaultPhotos() {
+      customPhotos = {};
+      savedPhotos = {};
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        // Ignora errori di accesso allo storage
+      }
+      renderPhotoEditor();
+      renderBoard();
+      refreshOpenCardImage();
+      showNotice('Foto predefinite ripristinate per tutti i 10 prodotti.', 'info');
+    }
+
+    function downloadHtmlWithPhotos() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        const embeddedEl = clone.querySelector('#embedded-custom-photos');
+        if (embeddedEl) {
+          embeddedEl.textContent = JSON.stringify(customPhotos);
+        }
+        clone.querySelector('#photo-panel')?.classList.add('hidden');
+        clone.querySelector('#product-card')?.classList.add('hidden');
+        clone.querySelector('#victory-panel')?.classList.add('hidden');
+
+        const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'memory_etna_con_foto.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        showNotice('Copia HTML ("memory_etna_con_foto.html") scaricata con le foto incluse!', 'info');
+      } catch (err) {
+        showNotice('Impossibile creare il file HTML in questo momento. Puoi usare "Salva nel browser".', 'error');
+      }
+    }
+
+    // Stato del gioco
+    let mode = 'solo';
+    let deck = [];
+    let flippedIndices = [];
+    let matchedIds = new Set();
+    let moves = 0;
+    let score = 0;
+    let currentTeam = 1;
+    let teamPairs = { 1: 0, 2: 0 };
+    let teamScores = { 1: 0, 2: 0 };
+    let isLocked = false;
+    let lastMatchedProduct = null;
+    let lastFinderText = '';
+
+    // Riferimenti DOM
+    const boardEl = document.getElementById('game-board');
+    const photoPanelEl = document.getElementById('photo-panel');
+    const togglePhotoPanelBtn = document.getElementById('toggle-photo-panel-btn');
+    const photoEditorGridEl = document.getElementById('photo-editor-grid');
+    const savePhotosBtn = document.getElementById('save-photos-btn');
+    const restoreAllDefaultsBtn = document.getElementById('restore-all-defaults-btn');
+    const downloadHtmlBtn = document.getElementById('download-html-btn');
+    const closeNoticeBtn = document.getElementById('close-notice-btn');
+
+    const modeSoloBtn = document.getElementById('mode-solo-btn');
+    const modeTeamsBtn = document.getElementById('mode-teams-btn');
+    const shuffleBtn = document.getElementById('shuffle-btn');
+    const restartBtn = document.getElementById('restart-btn');
+    const playAgainBtn = document.getElementById('play-again-btn');
+
+    const soloStatsEl = document.getElementById('solo-stats');
+    const teamsStatsEl = document.getElementById('teams-stats');
+    const soloPairsEl = document.getElementById('solo-pairs');
+    const soloMovesEl = document.getElementById('solo-moves');
+    const soloScoreEl = document.getElementById('solo-score');
+
+    const team1CardEl = document.getElementById('team-1-card');
+    const team2CardEl = document.getElementById('team-2-card');
+    const team1BadgeEl = document.getElementById('team-1-badge');
+    const team2BadgeEl = document.getElementById('team-2-badge');
+    const team1ScoreEl = document.getElementById('team-1-score');
+    const team2ScoreEl = document.getElementById('team-2-score');
+    const team1PairsEl = document.getElementById('team-1-pairs');
+    const team2PairsEl = document.getElementById('team-2-pairs');
+    const teamsPairsTotalEl = document.getElementById('teams-pairs-total');
+    const teamsMovesEl = document.getElementById('teams-moves');
+
+    const statusNoteEl = document.getElementById('status-note');
+    const reopenCardBtn = document.getElementById('reopen-card-btn');
+    const continuePlayBtn = document.getElementById('continue-play-btn');
+    const productCardEl = document.getElementById('product-card');
+    const cardImageBoxEl = document.getElementById('card-image-box');
+    const cardFinderEl = document.getElementById('card-finder');
+    const cardTitleEl = document.getElementById('card-title');
+    const cardSpeechEl = document.getElementById('card-speech');
+    const cardSoilLinkEl = document.getElementById('card-soil-link');
+    const missMessageEl = document.getElementById('miss-message');
+
+    const victoryPanelEl = document.getElementById('victory-panel');
+    const victoryScoreEl = document.getElementById('victory-score');
+
+    function renderPhotoEditor() {
+      photoEditorGridEl.innerHTML = '';
+
+      ETNA_PRODUCTS.forEach((product) => {
+        const hasCustom = Boolean(customPhotos[product.id]);
+        const item = document.createElement('div');
+        item.className =
+          'bg-[#faf6ee] border border-[#ddd1bc] rounded-2xl p-3 flex flex-col justify-between gap-2.5';
+
+        item.innerHTML = `
+          <div>
+            <div class="w-full h-28 rounded-xl overflow-hidden border border-[#ded4c3] bg-[#f2ebe0]">
+              ${renderCardMediaHtml(product.id, 'Anteprima ' + product.name)}
+            </div>
+            <div class="mt-2 flex items-center justify-between gap-1.5">
+              <h3 class="font-black text-sm text-[#1c1b19] leading-snug">${product.name}</h3>
+            </div>
+            <span class="inline-block mt-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${
+              hasCustom
+                ? 'bg-[#e3f3e6] text-[#23542a]'
+                : 'bg-[#ebe4d7] text-[#544f47]'
+            }">
+              ${hasCustom ? 'Foto personalizzata' : 'Foto predefinita (' + product.photoSrc + ')'}
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="min-h-[42px] w-full px-3 py-2 rounded-xl bg-[#242220] hover:bg-[#383531] text-[#fffdf9] font-extrabold text-xs text-center cursor-pointer flex items-center justify-center transition">
+              Carica foto
+              <input type="file" accept="image/*" class="hidden" aria-label="Carica foto per ${product.name}" />
+            </label>
+            <button
+              type="button"
+              data-reset-id="${product.id}"
+              class="min-h-[38px] w-full px-3 py-1.5 rounded-xl bg-[#fffdf9] hover:bg-[#f1e9da] text-[#1c1b19] border border-[#cec1ab] font-extrabold text-xs cursor-pointer transition"
+            >
+              Ripristina predefinita
+            </button>
+          </div>
+        `;
+
+        const fileInput = item.querySelector('input[type="file"]');
+        fileInput.addEventListener('change', (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          if (!file.type || !file.type.startsWith('image/')) {
+            showNotice('Seleziona un file immagine valido (es. JPG, PNG, WEBP).', 'error');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (typeof reader.result === 'string') {
+              customPhotos[product.id] = reader.result;
+              renderPhotoEditor();
+              renderBoard();
+              refreshOpenCardImage();
+              showNotice(`Anteprima aggiornata per "${product.name}". Clicca su "Salva nel browser" per conservarla.`, 'info');
+            }
+          };
+          reader.onerror = () => {
+            showNotice(`Errore durante la lettura della foto per "${product.name}".`, 'error');
+          };
+          reader.readAsDataURL(file);
+        });
+
+        const resetBtn = item.querySelector('button[data-reset-id]');
+        resetBtn.addEventListener('click', () => {
+          delete customPhotos[product.id];
+          renderPhotoEditor();
+          renderBoard();
+          refreshOpenCardImage();
+          showNotice(`Ripristinata la foto predefinita per "${product.name}".`, 'info');
+        });
+
+        photoEditorGridEl.appendChild(item);
+      });
+    }
+
+    function refreshOpenCardImage() {
+      if (lastMatchedProduct) {
+        cardImageBoxEl.innerHTML = renderCardMediaHtml(
+          lastMatchedProduct.id,
+          lastMatchedProduct.name
+        );
+      }
+    }
+
+    function createDeck() {
+      const cards = [];
+      ETNA_PRODUCTS.forEach((product) => {
+        cards.push({ ...product, copy: 1 });
+        cards.push({ ...product, copy: 2 });
+      });
+
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = cards[i];
+        cards[i] = cards[j];
+        cards[j] = tmp;
+      }
+      return cards;
+    }
+
+    function syncCardBar() {
+      if (!lastMatchedProduct) {
+        reopenCardBtn.disabled = true;
+        reopenCardBtn.textContent = 'Riapri scheda';
+        statusNoteEl.textContent = 'Trova una coppia per leggere la scheda del prodotto dell\'Etna.';
+        return;
+      }
+      reopenCardBtn.disabled = false;
+      reopenCardBtn.textContent = `Riapri scheda (${lastMatchedProduct.name})`;
+      statusNoteEl.textContent = `Ultima coppia trovata: ${lastMatchedProduct.name}.`;
+    }
+
+    function openProductCard(product, finderText) {
+      lastMatchedProduct = product;
+      lastFinderText = finderText;
+      missMessageEl.classList.add('hidden');
+
+      refreshOpenCardImage();
+      cardFinderEl.textContent = finderText;
+      cardTitleEl.textContent = product.name;
+      cardSpeechEl.textContent = product.speech;
+      cardSoilLinkEl.textContent = product.soilLink;
+
+      productCardEl.classList.remove('hidden');
+      syncCardBar();
+    }
+
+    function syncStats() {
+      const isSolo = mode === 'solo';
+      modeSoloBtn.setAttribute('aria-pressed', String(isSolo));
+      modeTeamsBtn.setAttribute('aria-pressed', String(!isSolo));
+
+      modeSoloBtn.className =
+        'min-h-[54px] px-5 py-2.5 rounded-xl font-extrabold text-base sm:text-lg border transition cursor-pointer ' +
+        (isSolo
+          ? 'bg-[#2d5a33] text-[#fffdf9] border-[#224627]'
+          : 'bg-[#f7f2e7] hover:bg-[#ede3d0] text-[#1c1b19] border-[#d4c7b2]');
+
+      modeTeamsBtn.className =
+        'min-h-[54px] px-5 py-2.5 rounded-xl font-extrabold text-base sm:text-lg border transition cursor-pointer ' +
+        (!isSolo
+          ? 'bg-[#2d5a33] text-[#fffdf9] border-[#224627]'
+          : 'bg-[#f7f2e7] hover:bg-[#ede3d0] text-[#1c1b19] border-[#d4c7b2]');
+
+      soloStatsEl.classList.toggle('hidden', !isSolo);
+      teamsStatsEl.classList.toggle('hidden', isSolo);
+
+      soloPairsEl.textContent = `${matchedIds.size} / ${ETNA_PRODUCTS.length}`;
+      soloMovesEl.textContent = String(moves);
+      soloScoreEl.textContent = `${score} pt`;
+
+      team1ScoreEl.textContent = `${teamScores[1]} pt`;
+      team2ScoreEl.textContent = `${teamScores[2]} pt`;
+      team1PairsEl.textContent = `${teamPairs[1]} ${teamPairs[1] === 1 ? 'coppia' : 'coppie'}`;
+      team2PairsEl.textContent = `${teamPairs[2]} ${teamPairs[2] === 1 ? 'coppia' : 'coppie'}`;
+      teamsPairsTotalEl.textContent = `${matchedIds.size} / ${ETNA_PRODUCTS.length}`;
+      teamsMovesEl.textContent = String(moves);
+
+      const isTeam1 = currentTeam === 1;
+      team1BadgeEl.classList.toggle('hidden', !isTeam1);
+      team2BadgeEl.classList.toggle('hidden', isTeam1);
+
+      team1CardEl.className =
+        'rounded-2xl px-5 py-3.5 transition ' +
+        (isTeam1
+          ? 'bg-[#fffdf9] border-2 border-[#242220]'
+          : 'bg-[#fffdf9] border border-[#ded4c3] opacity-75');
+
+      team2CardEl.className =
+        'rounded-2xl px-5 py-3.5 transition ' +
+        (!isTeam1
+          ? 'bg-[#fffdf9] border-2 border-[#242220]'
+          : 'bg-[#fffdf9] border border-[#ded4c3] opacity-75');
+    }
+
+    function renderBoard() {
+      boardEl.innerHTML = '';
+
+      deck.forEach((card, idx) => {
+        const isMatched = matchedIds.has(card.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.index = String(idx);
+        btn.setAttribute('role', 'gridcell');
+        btn.setAttribute(
+          'aria-label',
+          isMatched ? `${card.name}, coppia trovata` : `Carta ${idx + 1}, coperta`
+        );
+
+        btn.className =
+          'memory-card w-full rounded-2xl focus:outline-none focus:ring-4 focus:ring-[#2d5a33]/40' +
+          (isMatched ? ' is-matched' : '');
+
+        btn.innerHTML = `
+          <div class="memory-card-inner">
+            <div class="memory-face bg-gradient-to-br from-[#2d2a26] via-[#242220] to-[#171614] border-2 border-[#fffdf9] shadow-xs hover:shadow-md flex flex-col items-center justify-between p-3 text-[#f6f1e7]">
+              <span class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#cbbd9f]">
+                Etna
+              </span>
+              <div class="w-11 h-11 rounded-full border border-[#7c705d] bg-[#302c28] flex items-center justify-center">
+                <svg viewBox="0 0 40 40" class="w-6 h-6" aria-hidden="true">
+                  <polygon points="20,7 33,31 7,31" fill="none" stroke="#f0e5d1" stroke-width="2.2" stroke-linejoin="round" />
+                  <line x1="20" y1="7" x2="20" y2="31" stroke="#c8b79d" stroke-width="1.5" />
+                </svg>
+              </div>
+              <span class="text-xs font-extrabold text-[#e5dac6]">
+                Tocca
+              </span>
+            </div>
+
+            <div class="memory-face memory-front bg-[#fffdf9] border-2 border-[#fffdf9] shadow-xs flex flex-col">
+              <div class="flex-1 w-full overflow-hidden bg-[#f2ebe0]">
+                ${renderCardMediaHtml(card.id, card.name)}
+              </div>
+              <div class="w-full ${card.bannerClass} px-2.5 py-2 text-center">
+                <p class="font-extrabold text-xs sm:text-sm leading-snug line-clamp-2">
+                  ${card.name}
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        btn.addEventListener('click', () => handleCardClick(idx));
+        boardEl.appendChild(btn);
+      });
+    }
+
+    function handleCardClick(idx) {
+      try {
+        if (isLocked) return;
+        const card = deck[idx];
+        const el = boardEl.children[idx];
+        if (!card || !el) return;
+
+        if (matchedIds.has(card.id) || flippedIndices.includes(idx)) {
+          return;
+        }
+
+        el.classList.add('is-flipped');
+        el.setAttribute('aria-label', `${card.name}, scoperta`);
+        flippedIndices.push(idx);
+
+        if (flippedIndices.length === 2) {
+          isLocked = true;
+          moves += 1;
+          syncStats();
+
+          const [firstIdx, secondIdx] = flippedIndices;
+          const firstCard = deck[firstIdx];
+          const secondCard = deck[secondIdx];
+          const firstEl = boardEl.children[firstIdx];
+          const secondEl = boardEl.children[secondIdx];
+
+          if (firstCard.id === secondCard.id) {
+            setTimeout(() => {
+              matchedIds.add(firstCard.id);
+              firstEl.classList.add('is-matched');
+              secondEl.classList.add('is-matched');
+              firstEl.setAttribute('aria-label', `${firstCard.name}, coppia trovata`);
+              secondEl.setAttribute('aria-label', `${secondCard.name}, coppia trovata`);
+
+              let finderText = '1 Giocatore · +10 pt';
+              if (mode === 'solo') {
+                score += 10;
+              } else {
+                teamPairs[currentTeam] += 1;
+                teamScores[currentTeam] += 10;
+                finderText = `Squadra ${currentTeam} · +10 pt`;
+              }
+
+              syncStats();
+              openProductCard(firstCard, finderText);
+
+              flippedIndices = [];
+              isLocked = false;
+
+              if (matchedIds.size === ETNA_PRODUCTS.length) {
+                setTimeout(() => {
+                  if (mode === 'teams') {
+                    if (teamScores[1] > teamScores[2]) {
+                      victoryScoreEl.textContent = `Ha vinto la Squadra 1 (${teamScores[1]} pt a ${teamScores[2]} pt) in ${moves} mosse!`;
+                    } else if (teamScores[2] > teamScores[1]) {
+                      victoryScoreEl.textContent = `Ha vinto la Squadra 2 (${teamScores[2]} pt a ${teamScores[1]} pt) in ${moves} mosse!`;
+                    } else {
+                      victoryScoreEl.textContent = `Che pareggio! ${teamScores[1]} pt a ${teamScores[2]} pt in ${moves} mosse!`;
+                    }
+                  } else {
+                    victoryScoreEl.textContent = `Punteggio finale: ${score} pt in ${moves} mosse!`;
+                  }
+                  victoryPanelEl.classList.remove('hidden');
+                  victoryPanelEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 420);
+              }
+            }, 260);
+          } else {
+            firstEl.classList.add('is-mismatch');
+            secondEl.classList.add('is-mismatch');
+            missMessageEl.classList.remove('hidden');
+
+            setTimeout(() => {
+              firstEl.classList.remove('is-flipped', 'is-mismatch');
+              secondEl.classList.remove('is-flipped', 'is-mismatch');
+              firstEl.setAttribute('aria-label', `Carta ${firstIdx + 1}, coperta`);
+              secondEl.setAttribute('aria-label', `Carta ${secondIdx + 1}, coperta`);
+              missMessageEl.classList.add('hidden');
+
+              if (mode === 'teams') {
+                currentTeam = currentTeam === 1 ? 2 : 1;
+              }
+              syncStats();
+
+              flippedIndices = [];
+              isLocked = false;
+            }, 1050);
+          }
+        }
+      } catch (err) {
+        showNotice('Si è verificato un piccolo imprevisto. Clicca su "Ricomincia" per continuare.', 'error');
+      }
+    }
+
+    function startGame() {
+      try {
+        hideNotice();
+        matchedIds = new Set();
+        flippedIndices = [];
+        moves = 0;
+        score = 0;
+        currentTeam = 1;
+        teamPairs = { 1: 0, 2: 0 };
+        teamScores = { 1: 0, 2: 0 };
+        isLocked = false;
+        lastMatchedProduct = null;
+        lastFinderText = '';
+        deck = createDeck();
+
+        productCardEl.classList.add('hidden');
+        missMessageEl.classList.add('hidden');
+        victoryPanelEl.classList.add('hidden');
+
+        syncCardBar();
+        syncStats();
+        renderBoard();
+      } catch (err) {
+        showNotice('Impossibile avviare la partita. Riprova tra un attimo.', 'error');
+      }
+    }
+
+    // Eventi UI
+    closeNoticeBtn.addEventListener('click', hideNotice);
+
+    togglePhotoPanelBtn.addEventListener('click', () => {
+      const isHidden = photoPanelEl.classList.toggle('hidden');
+      togglePhotoPanelBtn.setAttribute('aria-expanded', String(!isHidden));
+      if (!isHidden) {
+        renderPhotoEditor();
+      }
+    });
+
+    savePhotosBtn.addEventListener('click', savePhotosToStorage);
+    restoreAllDefaultsBtn.addEventListener('click', restoreDefaultPhotos);
+    downloadHtmlBtn.addEventListener('click', downloadHtmlWithPhotos);
+
+    const applyGithubUrlBtn = document.getElementById('apply-github-url-btn');
+    const githubBaseUrlInput = document.getElementById('github-base-url');
+    if (applyGithubUrlBtn && githubBaseUrlInput) {
+      applyGithubUrlBtn.addEventListener('click', () => {
+        githubBaseUrl = githubBaseUrlInput.value.trim();
+        try {
+          localStorage.setItem(GITHUB_URL_KEY, githubBaseUrl);
+        } catch (err) {
+          // Ignora eventuali limiti dello storage
+        }
+        renderPhotoEditor();
+        renderBoard();
+        refreshOpenCardImage();
+        showNotice(
+          githubBaseUrl
+            ? 'Percorso GitHub impostato per le 10 immagini predefinite.'
+            : 'Percorso GitHub svuotato: uso nomi file locali.',
+          'info'
+        );
+      });
+    }
+
+    modeSoloBtn.addEventListener('click', () => {
+      if (mode !== 'solo') {
+        mode = 'solo';
+        startGame();
+      }
+    });
+
+    modeTeamsBtn.addEventListener('click', () => {
+      if (mode !== 'teams') {
+        mode = 'teams';
+        startGame();
+      }
+    });
+
+    shuffleBtn.addEventListener('click', startGame);
+    restartBtn.addEventListener('click', startGame);
+    playAgainBtn.addEventListener('click', startGame);
+
+    continuePlayBtn.addEventListener('click', () => {
+      productCardEl.classList.add('hidden');
+      syncCardBar();
+    });
+
+    reopenCardBtn.addEventListener('click', () => {
+      if (lastMatchedProduct) {
+        openProductCard(lastMatchedProduct, lastFinderText);
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        loadSavedPhotos();
+      } catch (err) {
+        customPhotos = {};
+        savedPhotos = {};
+      }
+      try {
+        renderPhotoEditor();
+      } catch (err) {
+        // Non blocca il tabellone se l'editor foto ha un problema
+      }
+      startGame();
+    });
+
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      if (!deck || deck.length === 0) {
+        try {
+          loadSavedPhotos();
+        } catch (err) {
+          customPhotos = {};
+          savedPhotos = {};
+        }
+        try {
+          renderPhotoEditor();
+        } catch (err) {}
+        startGame();
+      }
+    }
+  </script>
+</body>
+</html>
