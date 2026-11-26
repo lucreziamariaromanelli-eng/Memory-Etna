@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>I Tesori dell'Etna</title>
+  <title>I Sapori dell’Etna — Gioco Memory</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
@@ -114,7 +114,7 @@
     </div>
   </div>
 
-  <!-- Intestazione LIM e pulsante Cambia / Carica Foto -->
+  <!-- Intestazione LIM -->
   <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-2">
     <div class="bg-[#fffdf9] border border-[#ded4c3] rounded-2xl px-5 py-4 sm:px-7 sm:py-5 shadow-xs">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
@@ -123,18 +123,10 @@
             La terra fertile dell'Etna · Classe 4ª Scuola Primaria
           </span>
           <h1 class="text-2xl sm:text-4xl font-black text-[#1c1b19] mt-2">
-            I Tesori dell'Etna
+            I Sapori dell’Etna
           </h1>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <button
-            id="toggle-photo-panel-btn"
-            type="button"
-            class="min-h-[52px] px-5 py-2.5 rounded-xl bg-[#2d5a33] hover:bg-[#234728] text-[#fffdf9] font-extrabold text-base sm:text-lg transition cursor-pointer"
-            aria-expanded="false"
-          >
-            Cambia / Carica Foto
-          </button>
           <span class="min-h-[52px] inline-flex items-center px-4 py-2 rounded-xl bg-[#242220] text-[#fffdf9] font-extrabold text-sm sm:text-base">
             10 coppie · 20 carte
           </span>
@@ -142,70 +134,8 @@
       </div>
 
       <p class="mt-2.5 text-base sm:text-xl font-bold text-[#37332d] leading-relaxed">
-        Trova le coppie uguali dei prodotti dell'Etna! Ogni volta che indovini una coppia, scopriamo dov'è coltivata o nasce e com'è fatta.
+        Ogni volta che indovini una coppia, scopriamo qualcosa del prodotto!
       </p>
-
-      <!-- Pannello Cambia / Carica Foto -->
-      <section
-        id="photo-panel"
-        aria-label="Pannello Cambia o Carica Foto"
-        class="hidden mt-5 pt-5 border-t border-[#e5dccb]"
-      >
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-black text-[#1c1b19]">
-              Cambia / Carica Foto dei prodotti
-            </h2>
-            <p class="text-sm sm:text-base font-bold text-[#544f47]">
-              Scegli una foto dal dispositivo per ogni prodotto: vedi subito l'anteprima e puoi salvare nel browser o scaricare una copia HTML con le foto incluse.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button
-              id="save-photos-btn"
-              type="button"
-              class="min-h-[46px] px-4 py-2 rounded-xl bg-[#2d5a33] hover:bg-[#224627] text-[#fffdf9] font-extrabold text-sm sm:text-base transition cursor-pointer"
-            >
-              Salva nel browser
-            </button>
-            <button
-              id="restore-all-defaults-btn"
-              type="button"
-              class="min-h-[46px] px-4 py-2 rounded-xl bg-[#f2ebe0] hover:bg-[#e6dac7] text-[#1c1b19] border border-[#cec1ab] font-extrabold text-sm sm:text-base transition cursor-pointer"
-            >
-              Ripristina foto predefinite
-            </button>
-            <button
-              id="download-html-btn"
-              type="button"
-              class="min-h-[46px] px-4 py-2 rounded-xl bg-[#242220] hover:bg-[#383531] text-[#fffdf9] font-extrabold text-sm sm:text-base transition cursor-pointer"
-            >
-              Scarica copia HTML con foto
-            </button>
-          </div>
-        </div>
-
-        <div class="mb-4 bg-[#faf6ee] border border-[#ddd1bc] rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center gap-2.5">
-          <label for="github-base-url" class="text-sm font-black text-[#1c1b19] shrink-0">
-            Cartella GitHub (opzionale):
-          </label>
-          <input
-            id="github-base-url"
-            type="text"
-            placeholder="Es. https://raw.githubusercontent.com/utente/repo/main/"
-            class="flex-1 min-h-[42px] px-3.5 py-2 rounded-xl bg-[#fffdf9] border border-[#cec1ab] text-sm font-bold text-[#1c1b19]"
-          />
-          <button
-            id="apply-github-url-btn"
-            type="button"
-            class="min-h-[42px] px-4 py-2 rounded-xl bg-[#2d5a33] hover:bg-[#224627] text-[#fffdf9] font-extrabold text-xs sm:text-sm cursor-pointer transition"
-          >
-            Applica link
-          </button>
-        </div>
-
-        <div id="photo-editor-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-      </section>
     </div>
   </header>
 
@@ -403,13 +333,13 @@
     </section>
   </main>
 
-  <!-- Dati pre-incorporati esportati (se scaricati con "Scarica copia HTML con foto") -->
+  <!-- Dati pre-incorporati esportati -->
   <script id="embedded-custom-photos" type="application/json">{}</script>
 
   <script>
     /**
      * Prodotti dell'Etna (10 coppie / 20 carte) con i nomi file .jpeg predefiniti
-     * e schede didattiche per una classe 4ª della scuola primaria.
+     * collegati al repository GitHub e schede didattiche per una classe 4ª primaria.
      */
     const ETNA_PRODUCTS = [
       {
@@ -422,7 +352,7 @@
       },
       {
         id: 'ficodindia-etna',
-        name: "Ficodindia dell'Etna",
+        name: 'Fico d’India dell’Etna',
         photoSrc: 'IMG_4295.jpeg',
         bannerClass: 'bg-[#592434] text-[#fff4f8]',
         speech: '«Cresce in zone come Belpasso, Adrano, Biancavilla, Ragalna e Santa Maria di Licodia. Ha colori diversi (giallo, rosso e bianco) e si raccoglie in estate o in autunno: i frutti d\'autunno, detti scozzolati o bastardoni, sono i più tipici e gustosi.»',
@@ -500,6 +430,7 @@
     let customPhotos = {};
     let savedPhotos = {};
     let githubBaseUrl = DEFAULT_GITHUB_BASE_URL;
+
     function showNotice(message, type = 'info') {
       const banner = document.getElementById('notice-banner');
       const box = document.getElementById('notice-box');
@@ -585,62 +516,6 @@
       } catch (err) {
         githubBaseUrl = DEFAULT_GITHUB_BASE_URL;
       }
-      const urlInput = document.getElementById('github-base-url');
-      if (urlInput) {
-        urlInput.value = githubBaseUrl;
-      }
-    }
-
-    function savePhotosToStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(customPhotos));
-        savedPhotos = { ...customPhotos };
-        showNotice('Foto salvate nel browser per questo dispositivo!', 'info');
-      } catch (err) {
-        showNotice('Impossibile salvare nel browser: spazio disponibile esaurito o bloccato.', 'error');
-      }
-    }
-
-    function restoreDefaultPhotos() {
-      customPhotos = {};
-      savedPhotos = {};
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch (err) {
-        // Ignora errori di accesso allo storage
-      }
-      renderPhotoEditor();
-      renderBoard();
-      refreshOpenCardImage();
-      showNotice('Foto predefinite ripristinate per tutti i 10 prodotti.', 'info');
-    }
-
-    function downloadHtmlWithPhotos() {
-      try {
-        const clone = document.documentElement.cloneNode(true);
-        const embeddedEl = clone.querySelector('#embedded-custom-photos');
-        if (embeddedEl) {
-          embeddedEl.textContent = JSON.stringify(customPhotos);
-        }
-        clone.querySelector('#photo-panel')?.classList.add('hidden');
-        clone.querySelector('#product-card')?.classList.add('hidden');
-        clone.querySelector('#victory-panel')?.classList.add('hidden');
-
-        const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
-        const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'memory_etna_con_foto.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-        showNotice('Copia HTML ("memory_etna_con_foto.html") scaricata con le foto incluse!', 'info');
-      } catch (err) {
-        showNotice('Impossibile creare il file HTML in questo momento. Puoi usare "Salva nel browser".', 'error');
-      }
     }
 
     // Stato del gioco
@@ -659,12 +534,6 @@
 
     // Riferimenti DOM
     const boardEl = document.getElementById('game-board');
-    const photoPanelEl = document.getElementById('photo-panel');
-    const togglePhotoPanelBtn = document.getElementById('toggle-photo-panel-btn');
-    const photoEditorGridEl = document.getElementById('photo-editor-grid');
-    const savePhotosBtn = document.getElementById('save-photos-btn');
-    const restoreAllDefaultsBtn = document.getElementById('restore-all-defaults-btn');
-    const downloadHtmlBtn = document.getElementById('download-html-btn');
     const closeNoticeBtn = document.getElementById('close-notice-btn');
 
     const modeSoloBtn = document.getElementById('mode-solo-btn');
@@ -703,84 +572,6 @@
 
     const victoryPanelEl = document.getElementById('victory-panel');
     const victoryScoreEl = document.getElementById('victory-score');
-
-    function renderPhotoEditor() {
-      photoEditorGridEl.innerHTML = '';
-
-      ETNA_PRODUCTS.forEach((product) => {
-        const hasCustom = Boolean(customPhotos[product.id]);
-        const item = document.createElement('div');
-        item.className =
-          'bg-[#faf6ee] border border-[#ddd1bc] rounded-2xl p-3 flex flex-col justify-between gap-2.5';
-
-        item.innerHTML = `
-          <div>
-            <div class="w-full h-28 rounded-xl overflow-hidden border border-[#ded4c3] bg-[#f2ebe0]">
-              ${renderCardMediaHtml(product.id, 'Anteprima ' + product.name)}
-            </div>
-            <div class="mt-2 flex items-center justify-between gap-1.5">
-              <h3 class="font-black text-sm text-[#1c1b19] leading-snug">${product.name}</h3>
-            </div>
-            <span class="inline-block mt-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${
-              hasCustom
-                ? 'bg-[#e3f3e6] text-[#23542a]'
-                : 'bg-[#ebe4d7] text-[#544f47]'
-            }">
-              ${hasCustom ? 'Foto personalizzata' : 'Foto predefinita (' + product.photoSrc + ')'}
-            </span>
-          </div>
-
-          <div class="flex flex-col gap-1.5">
-            <label class="min-h-[42px] w-full px-3 py-2 rounded-xl bg-[#242220] hover:bg-[#383531] text-[#fffdf9] font-extrabold text-xs text-center cursor-pointer flex items-center justify-center transition">
-              Carica foto
-              <input type="file" accept="image/*" class="hidden" aria-label="Carica foto per ${product.name}" />
-            </label>
-            <button
-              type="button"
-              data-reset-id="${product.id}"
-              class="min-h-[38px] w-full px-3 py-1.5 rounded-xl bg-[#fffdf9] hover:bg-[#f1e9da] text-[#1c1b19] border border-[#cec1ab] font-extrabold text-xs cursor-pointer transition"
-            >
-              Ripristina predefinita
-            </button>
-          </div>
-        `;
-
-        const fileInput = item.querySelector('input[type="file"]');
-        fileInput.addEventListener('change', (ev) => {
-          const file = ev.target.files && ev.target.files[0];
-          if (!file) return;
-          if (!file.type || !file.type.startsWith('image/')) {
-            showNotice('Seleziona un file immagine valido (es. JPG, PNG, WEBP).', 'error');
-            return;
-          }
-          const reader = new FileReader();
-          reader.onload = () => {
-            if (typeof reader.result === 'string') {
-              customPhotos[product.id] = reader.result;
-              renderPhotoEditor();
-              renderBoard();
-              refreshOpenCardImage();
-              showNotice(`Anteprima aggiornata per "${product.name}". Clicca su "Salva nel browser" per conservarla.`, 'info');
-            }
-          };
-          reader.onerror = () => {
-            showNotice(`Errore durante la lettura della foto per "${product.name}".`, 'error');
-          };
-          reader.readAsDataURL(file);
-        });
-
-        const resetBtn = item.querySelector('button[data-reset-id]');
-        resetBtn.addEventListener('click', () => {
-          delete customPhotos[product.id];
-          renderPhotoEditor();
-          renderBoard();
-          refreshOpenCardImage();
-          showNotice(`Ripristinata la foto predefinita per "${product.name}".`, 'info');
-        });
-
-        photoEditorGridEl.appendChild(item);
-      });
-    }
 
     function refreshOpenCardImage() {
       if (lastMatchedProduct) {
@@ -1059,40 +850,6 @@
     // Eventi UI
     closeNoticeBtn.addEventListener('click', hideNotice);
 
-    togglePhotoPanelBtn.addEventListener('click', () => {
-      const isHidden = photoPanelEl.classList.toggle('hidden');
-      togglePhotoPanelBtn.setAttribute('aria-expanded', String(!isHidden));
-      if (!isHidden) {
-        renderPhotoEditor();
-      }
-    });
-
-    savePhotosBtn.addEventListener('click', savePhotosToStorage);
-    restoreAllDefaultsBtn.addEventListener('click', restoreDefaultPhotos);
-    downloadHtmlBtn.addEventListener('click', downloadHtmlWithPhotos);
-
-    const applyGithubUrlBtn = document.getElementById('apply-github-url-btn');
-    const githubBaseUrlInput = document.getElementById('github-base-url');
-    if (applyGithubUrlBtn && githubBaseUrlInput) {
-      applyGithubUrlBtn.addEventListener('click', () => {
-        githubBaseUrl = githubBaseUrlInput.value.trim();
-        try {
-          localStorage.setItem(GITHUB_URL_KEY, githubBaseUrl);
-        } catch (err) {
-          // Ignora eventuali limiti dello storage
-        }
-        renderPhotoEditor();
-        renderBoard();
-        refreshOpenCardImage();
-        showNotice(
-          githubBaseUrl
-            ? 'Percorso GitHub impostato per le 10 immagini predefinite.'
-            : 'Percorso GitHub svuotato: uso nomi file locali.',
-          'info'
-        );
-      });
-    }
-
     modeSoloBtn.addEventListener('click', () => {
       if (mode !== 'solo') {
         mode = 'solo';
@@ -1129,11 +886,6 @@
         customPhotos = {};
         savedPhotos = {};
       }
-      try {
-        renderPhotoEditor();
-      } catch (err) {
-        // Non blocca il tabellone se l'editor foto ha un problema
-      }
       startGame();
     });
 
@@ -1145,9 +897,6 @@
           customPhotos = {};
           savedPhotos = {};
         }
-        try {
-          renderPhotoEditor();
-        } catch (err) {}
         startGame();
       }
     }
